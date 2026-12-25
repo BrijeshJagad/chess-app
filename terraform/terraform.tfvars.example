@@ -1,0 +1,13 @@
+aws_region          = "us-east-1"
+app_name            = "stockfish-studio"
+environment         = "prod"
+repository_url      = "https://github.com/YOUR_ORG/Stockfish"
+branch_name         = "main"
+monorepo_app_root   = "web"
+platform            = "WEB_COMPUTE"
+next_public_api_url = "https://api.your-stockfish-backend.example.com"
+custom_domain       = ""
+domain_prefix       = ""
+
+# Pass token securely via environment variable instead of committing it:
+# export TF_VAR_github_access_token="ghp_..."

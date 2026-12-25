@@ -1,0 +1,22 @@
+[package]
+name = "stockfish-rust-pool"
+version = "0.1.0"
+edition = "2021"
+description = "Zero-dependency, zero-GC Rust UCI engine pool, HTTP sidecar, and PEXT bitboard perft benchmark for Stockfish"
+license = "GPL-3.0-or-later"
+
+[[bin]]
+name = "stockfish-rust-pool"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+
+[profile.bench]
+opt-level = 3
+lto = "fat"
+codegen-units = 1

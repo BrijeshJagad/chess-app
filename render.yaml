@@ -1,0 +1,36 @@
+# Render Blueprint — Free Tier (No Credit Card Required)
+# Deploy via Render Dashboard -> New -> Blueprint -> Connect this GitHub repo.
+services:
+  - type: web
+    name: grandmaster-club
+    runtime: docker
+    plan: free
+    rootDir: .
+    dockerContext: .
+    dockerfilePath: web/Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: STOCKFISH_PATH
+        value: /app/src/stockfish
+      - key: STOCKFISH_NNUE_DIR
+        value: /app/src
+      # Tuned safely for Render Free 512 MB RAM so Stockfish + NNUE + Node do not OOM
+      - key: STOCKFISH_THREADS
+        value: 1
+      - key: STOCKFISH_HASH_MB
+        value: 32
+      - key: STOCKFISH_BOT_MAX_THREADS
+        value: 1
+      - key: STOCKFISH_BOT_MAX_HASH_MB
+        value: 64
+      - key: STOCKFISH_MAX_DEPTH
+        value: 14
+      - key: STOCKFISH_MAX_MOVETIME_MS
+        value: 3000
+      - key: ENABLE_ONLINE_TABLEBASE
+        value: true

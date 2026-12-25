@@ -21,3 +21,30 @@ tsan.supp
 __pycache__/
 tests/syzygy
 tests/bench_tmp.epd
+
+# MSVC / local build outputs
+**/*.obj
+**/*.pdb
+**/*.ilk
+**/*.pgc
+**/*.pgd
+engine-bench/*.exe
+engine-bench/*.out
+engine-bench/obj_*/
+engine-rust/target/
+
+# Node / Next.js / Cloudflare build artifacts
+web/node_modules/
+web/dist/
+web/frontend/.next/
+web/frontend/out/
+web/frontend/tsconfig.tsbuildinfo
+cloudflare-ws/node_modules/
+cloudflare-ws/.wrangler/
+.env
+.env.*
+!.env.example
+!.env.oci.example
+terraform/.terraform/
+terraform/*.tfstate*
+terraform/terraform.tfvars

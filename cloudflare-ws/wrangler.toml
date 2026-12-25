@@ -1,0 +1,12 @@
+name = "grandmaster-club-ws"
+main = "src/index.ts"
+compatibility_date = "2025-04-01"
+
+[durable_objects]
+bindings = [
+  { name = "CHESS_LOBBY", class_name = "ChessLobby" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ChessLobby"]

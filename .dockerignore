@@ -1,0 +1,14 @@
+.git
+.github
+web/node_modules
+web/frontend/.next
+web/frontend/out
+engine-bench
+engine-rust/target
+src/*.obj
+src/*.exe
+src/*.nnue
+terraform
+*.log
+.env
+.env.*

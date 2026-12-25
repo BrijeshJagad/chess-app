@@ -1,0 +1,11 @@
+# Set DOMAIN=your-domain.duckdns.org (or your custom domain) in .env.oci for automatic HTTPS + wss://.
+# Leave DOMAIN=:80 for quick plain-HTTP IP testing (no TLS).
+{$DOMAIN::80} {
+	encode gzip zstd
+
+	reverse_proxy grandmaster-club:3000 {
+		# Preserve original host & IP for WebSocket upgrades (/ws) and Express rate limiting
+		header_up Host {host}
+		header_up X-Real-IP {remote_host}
+	}
+}

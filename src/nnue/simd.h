@@ -365,7 +365,10 @@ static_assert(MaxChunkSize == sizeof(vec_t), "MaxChunkSize must equal one vector
 
 [[maybe_unused]] static void m256_add_dpbusd_epi32(__m256i& acc, __m256i a, __m256i b) {
 
-    #if defined(USE_VNNI)
+    #if defined(USE_AVXVNNI) && defined(_MSC_VER) && !defined(__clang__) && !defined(USE_AVX512)
+    // MSVC 19.44 lowers _mm256_dpbusd_epi32 to EVEX (AVX-512 VNNI), crashing on AVX-VNNI-only CPUs.
+    acc = _mm256_dpbusd_avx_epi32(acc, a, b);
+    #elif defined(USE_VNNI)
     acc = _mm256_dpbusd_epi32(acc, a, b);
     #else
     __m256i product0 = _mm256_maddubs_epi16(a, b);

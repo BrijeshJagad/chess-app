@@ -1,0 +1,45 @@
+services:
+  grandmaster-club:
+    build:
+      context: ../..
+      dockerfile: deploy/oracle/Dockerfile.oci
+      args:
+        STOCKFISH_ARCH: ${STOCKFISH_ARCH:-auto}
+    container_name: grandmaster-club
+    restart: unless-stopped
+    env_file:
+      - .env.oci
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      STOCKFISH_PATH: /app/src/stockfish
+      STOCKFISH_NNUE_DIR: /app/src
+    expose:
+      - "3000"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 25s
+      retries: 3
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: grandmaster-club-caddy
+    restart: unless-stopped
+    depends_on:
+      - grandmaster-club
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN:-:80}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

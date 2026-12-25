@@ -1,0 +1,43 @@
+{
+  "engineNew": "d:\\Stockfish\\engine-bench\\stockfish-avxvnni-rel.exe",
+  "engineOld": "d:\\Stockfish\\src\\stockfish.exe",
+  "config": {
+    "totalGames": 6,
+    "pairs": 3,
+    "concurrency": 3,
+    "movetimeMs": 20,
+    "hashMb": 16,
+    "threads": 1
+  },
+  "wallSeconds": 4.86,
+  "results": {
+    "n": 6,
+    "wins": 3,
+    "losses": 0,
+    "draws": 3,
+    "scorePct": 75,
+    "elo": 190.848501887865,
+    "eloLo": 34.830828159717775,
+    "eloHi": 511.65386871242725,
+    "eloErr": 238.41152027635474,
+    "losPct": 99.28470566825187,
+    "ptnml": [
+      0,
+      0,
+      1,
+      1,
+      1
+    ]
+  },
+  "avgPlies": 91.3,
+  "avgDepthNew": 12.21,
+  "avgDepthOld": 10.9,
+  "npsNew": 646419,
+  "npsOld": 364686,
+  "speedupRatio": 1.773,
+  "reasons": {
+    "adj_win": 3,
+    "adj_draw": 2,
+    "repetition": 1
+  }
+}

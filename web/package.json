@@ -1,0 +1,46 @@
+{
+  "name": "stockfish-web",
+  "version": "1.0.0",
+  "description": "Single-module Next.js + Node.js/Express web studio powered by Stockfish UCI chess engine",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "tsx server.ts",
+    "build": "npx next build frontend --webpack",
+    "start": "tsx server.ts --prod",
+    "typecheck": "tsc --noEmit && tsc --project frontend/tsconfig.json --noEmit",
+    "typecheck:root": "tsc --noEmit",
+    "typecheck:frontend": "tsc --project frontend/tsconfig.json --noEmit",
+    "build:server": "tsc -p tsconfig.json --noEmit false",
+    "test": "tsx --test tests/stockfish-api.test.ts tests/multiplayer-manager.test.ts tests/multiplayer-ws-e2e.test.ts tests/strength-upgrades.test.ts"
+  },
+  "license": "GPL-3.0-or-later",
+  "dependencies": {
+    "@emotion/cache": "^11.14.0",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "^9.5.0",
+    "@mui/material": "^9.5.0",
+    "@mui/material-nextjs": "^9.5.0",
+    "chess.js": "^1.0.0",
+    "dotenv": "^18.0.9",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.3",
+    "helmet": "^8.3.0",
+    "next": "^16.4.5",
+    "prom-client": "^15.1.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.23.15",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.2",
+    "typescript": "^6.0.3"
+  }
+}
