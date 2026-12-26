@@ -450,7 +450,7 @@ export default function BotsPage(): React.JSX.Element {
   };
 
   const startBotMatch = (botId: string): void => {
-    if (ENGINE_MODE === 'wasm' || !socket.connected) {
+    if (ENGINE_MODE === 'wasm' || !socket.connected || socket.bots.length === 0) {
       const bot = allBots.find((b) => b.id === botId);
       if (bot) startLocalBotMatch(bot);
       return;

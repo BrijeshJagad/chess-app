@@ -1,11 +1,16 @@
 const path = require('path');
 
+const shouldExport =
+  process.env.NEXT_EXPORT === 'true' ||
+  process.env.CF_PAGES === '1' ||
+  process.env.WORKERS_CI === '1';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   turbopack: {
     root: path.resolve(__dirname, '..'),
   },
-  ...(process.env.NEXT_EXPORT === 'true' ? { output: 'export' } : {}),
+  ...(shouldExport ? { output: 'export' } : {}),
   images: {
     unoptimized: true,
   },

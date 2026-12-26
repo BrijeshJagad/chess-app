@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "chess-app",
+  "main": "./cf-worker.ts",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./frontend/out",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/ws", "/api/*"]
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "CHESS_LOBBY",
+        "class_name": "ChessLobby"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["ChessLobby"]
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}
